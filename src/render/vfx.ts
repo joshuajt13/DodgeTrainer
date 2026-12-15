@@ -91,7 +91,6 @@ export class VfxSystem {
       const ang = e.angle ?? 0;
       switch (e.type) {
         case 'move_click':
-          this.ring(x, y, 20, '#34f5a8', 0.3, 2);
           break;
         case 'stop_cmd':
           this.ring(x, y, 34, '#ffe08a', 0.35, 3, 'octa');

@@ -123,30 +123,30 @@ function drawMarker(ctx: CanvasRenderingContext2D, m: MoveMarker): void {
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   if (m.kind === 'move') {
-    const r = 22 - 12 * Math.min(1, f * 2.2);
-    ctx.strokeStyle = '#34f5a8';
-    ctx.lineWidth = 2.5;
+    const r = 11 - 7.5 * f;
+    ctx.strokeStyle = '#34d399';
+    ctx.lineWidth = 1.4;
+    ctx.globalAlpha = a * 0.55;
     ctx.beginPath();
-    ctx.moveTo(0, -r);
-    ctx.lineTo(r, 0);
-    ctx.lineTo(0, r);
-    ctx.lineTo(-r, 0);
-    ctx.closePath();
+    ctx.arc(0, 0, r, 0, TAU);
     ctx.stroke();
-    ctx.strokeStyle = '#b6fff2';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#34d399';
+    ctx.lineWidth = 1.1;
+    ctx.globalAlpha = a * 0.45;
     for (let i = 0; i < 4; i++) {
       ctx.save();
       ctx.rotate((i * Math.PI) / 2);
-      const d = r + 9 * (1 - f);
       ctx.beginPath();
-      ctx.moveTo(-5, -d - 5);
-      ctx.lineTo(0, -d);
-      ctx.lineTo(5, -d - 5);
+      ctx.moveTo(0, -(r + 2));
+      ctx.lineTo(0, -(r + 4.5));
       ctx.stroke();
       ctx.restore();
     }
-    glow(ctx, 0, 0, 14, '#34f5a8', 0.5);
+    ctx.globalAlpha = a * 0.65;
+    ctx.fillStyle = '#a7f3d0';
+    ctx.beginPath();
+    ctx.arc(0, 0, 1.8, 0, TAU);
+    ctx.fill();
   } else if (m.kind === 'stop') {
     const r = 14 + 22 * Math.min(1, f * 2.5);
     ctx.strokeStyle = f < 0.25 ? '#ffffff' : '#ffd25e';
